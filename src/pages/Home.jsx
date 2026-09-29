@@ -47,7 +47,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-visual">
-          <img ref={heroImgRef} src="/logo.png" alt="Jay Studios Logo" />
+          <img ref={heroImgRef} src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios Logo" />
         </div>
       </header>
 
@@ -56,7 +56,7 @@ export default function Home() {
           <div className="about-grid">
             <Reveal className="about-visual" animation="fade-right">
               <div className="about-image-wrap">
-                <img src="/logo.png" alt="Jay Studios" />
+                <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" />
               </div>
               <div className="about-accent" />
               <div className="about-stats">

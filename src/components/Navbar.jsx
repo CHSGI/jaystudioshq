@@ -34,7 +34,7 @@ export default function Navbar() {
       <nav className={`navbar ${scrolled || !isHome ? 'scrolled' : ''}`}>
         <div className="container nav-inner">
           <Link to="/" className="nav-logo" onClick={closeMenu}>
-            <img src="/logo.png" alt="Jay Studios" />
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" />
           </Link>
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
             {links.map(({ to, label }) => (

@@ -6,13 +6,12 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src="/logo.png" alt="Jay Studios" />
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" />
             <p>A creative multimedia agency dedicated to helping brands communicate through impactful visuals and strategic content.</p>
             <div className="footer-social">
-              <a href="https://instagram.com/itz_jaystudios" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-              <a href="#" aria-label="Facebook">FB</a>
-              <a href="#" aria-label="Twitter">X</a>
-              <a href="#" aria-label="LinkedIn">IN</a>
+              <a href="https://instagram.com/jaystudioshq" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+              <a href="https://facebook.com/jaystudioshq" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+              <a href="https://threads.net/@jaystudioshq" target="_blank" rel="noopener noreferrer" aria-label="Threads">TH</a>
             </div>
           </div>
           <div className="footer-col">

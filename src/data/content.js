@@ -104,19 +104,18 @@ export const portfolioFilters = [
   { id: 'motion-graphics', label: 'Motion Graphics' },
   { id: 'photography', label: 'Photography' },
   { id: 'videography', label: 'Videography' },
-  { id: 'social-media', label: 'Social Media' },
 ];
 
 export const portfolioItems = [
-  { category: 'graphic-design', title: 'Brand Identity Design', label: 'Graphic Design', icon: '🎨', gradient: 'linear-gradient(135deg, #1a1a1a 0%, #F05827 100%)' },
-  { category: 'graphic-design', title: 'Event Branding Materials', label: 'Graphic Design', icon: '✦', gradient: 'linear-gradient(135deg, #111 0%, #F47827 100%)' },
-  { category: 'motion-graphics', title: 'Animated Advertisement', label: 'Motion Graphics', icon: '🎬', gradient: 'linear-gradient(135deg, #0a0a0a 0%, #F4A12C 100%)' },
-  { category: 'motion-graphics', title: 'Brand Intro Video', label: 'Motion Graphics', icon: '▶', gradient: 'linear-gradient(135deg, #1a1a1a 0%, #D94D1F 100%)' },
-  { category: 'photography', title: 'Corporate Photography', label: 'Photography', icon: '📸', gradient: 'linear-gradient(135deg, #222 0%, #555 100%)' },
-  { category: 'photography', title: 'Event Photography', label: 'Photography', icon: '📷', gradient: 'linear-gradient(135deg, #1a1a1a 0%, #888 100%)' },
-  { category: 'videography', title: 'Promotional Video', label: 'Videography', icon: '🎥', gradient: 'linear-gradient(135deg, #0a0a0a 0%, #F05827 80%)' },
-  { category: 'videography', title: 'Event Coverage', label: 'Videography', icon: '🎞️', gradient: 'linear-gradient(135deg, #111 0%, #333 100%)' },
-  { category: 'social-media', title: 'Social Media Campaign', label: 'Social Media', icon: '📱', gradient: 'linear-gradient(135deg, #F05827 0%, #F47827 100%)' },
+  { category: 'graphic-design', title: 'Loore Brand Identity', label: 'Graphic Design', icon: '✦', href: 'https://drive.google.com/drive/folders/134RBn9_SB_qUQSSu71F_Sf2BfS65rBIk?usp=sharing', gradient: 'linear-gradient(135deg, #1a1a1a 0%, #F05827 100%)' },
+  { category: 'graphic-design', title: 'Victorious In Praise', label: 'Event Branding', icon: '✦', href: 'https://drive.google.com/drive/folders/1o9Hc9PE3GMyimcFeCzfzWZr5-oqaP6eE?usp=sharing', gradient: 'linear-gradient(135deg, #111 0%, #F47827 100%)' },
+  { category: 'motion-graphics', title: 'Mid Year Praise 2026', label: 'Motion Graphics', icon: '▶', href: 'https://drive.google.com/drive/folders/10O0xAG3zr9xgzvul117PfaZCRKJcuPP?usp=drive_link', gradient: 'linear-gradient(135deg, #0a0a0a 0%, #F4A12C 100%)' },
+  { category: 'motion-graphics', title: 'LFC FUTA', label: 'Motion Graphics', icon: '▶', href: 'https://drive.google.com/drive/folders/1A0cmTe9q4834WTTag7g0IEL8C0cS15OI?usp=sharing', gradient: 'linear-gradient(135deg, #1a1a1a 0%, #D94D1F 100%)' },
+  { category: 'motion-graphics', title: 'Transformation 5.0', label: 'Motion Graphics', icon: '▶', href: 'https://drive.google.com/drive/folders/1tvP8Ryqz0g56PNZ09cmcOHimVLhD2J9w?usp=drive_link', gradient: 'linear-gradient(135deg, #0a0a0a 0%, #F05827 80%)' },
+  { category: 'motion-graphics', title: 'CHSG Motion Work', label: 'Motion Graphics', icon: '▶', href: 'https://drive.google.com/drive/folders/1ck9cFowcD7tO3MO8Moknr8rfPiKP7bls?usp=sharing', gradient: 'linear-gradient(135deg, #111 0%, #333 100%)' },
+  { category: 'photography', title: 'Jay Studios Photography', label: 'Photography', icon: '◉', href: 'https://jaystudios41.pixieset.com/', gradient: 'linear-gradient(135deg, #222 0%, #555 100%)' },
+  { category: 'videography', title: 'CHSG Videography', label: 'Videography', icon: '▶', href: 'https://drive.google.com/drive/folders/120_AWBRqWhQyqbZ8ZgEqjzUI4aa4Vy7y?usp=sharing', gradient: 'linear-gradient(135deg, #0a0a0a 0%, #F05827 80%)' },
+  { category: 'videography', title: 'Additional Video Work', label: 'Videography', icon: '▶', href: 'https://drive.google.com/drive/folders/1VJy_w7cQKRz62DiJgfIISL7B2FN1FH80?usp=sharing', gradient: 'linear-gradient(135deg, #111 0%, #333 100%)' },
 ];
 
 export const portfolioCategories = [
@@ -124,7 +123,6 @@ export const portfolioCategories = [
   { title: 'Motion Graphics', description: 'Engaging animations crafted to capture attention and simplify complex messages. Explore animated advertisements, explainer videos, logo reveals, and social media motion content.' },
   { title: 'Photography', description: 'Professional photography that captures moments, products, and stories with precision and creativity. View our event photography, portraits, product shoots, corporate sessions, and lifestyle imagery.' },
   { title: 'Videography', description: 'Powerful video content designed to inform, inspire, and engage audiences. Discover promotional videos, event coverage, documentaries, interviews, testimonials, and commercial productions.' },
-  { title: 'Social Media Content', description: 'Strategic content created to help brands grow their online presence and engage their audience. See examples of content campaigns, social media designs, motion content, and brand storytelling projects.' },
 ];
 
 export const testimonials = [

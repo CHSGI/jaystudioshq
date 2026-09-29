@@ -1152,6 +1152,7 @@ section { padding: 100px 0; }
   align-items: center;
   justify-content: center;
   transition: transform var(--transition);
+  text-decoration: none;
 }
 
 .portfolio-item:hover .portfolio-item-bg { transform: scale(1.05); }
@@ -1160,6 +1161,21 @@ section { padding: 100px 0; }
   font-size: 3rem;
   opacity: 0.3;
 }
+
+.portfolio-view {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all var(--transition);
+}
+
+.portfolio-item:hover .portfolio-view { opacity: 1; transform: translateY(0); }
 
 .portfolio-overlay {
   position: absolute;
@@ -1284,9 +1300,15 @@ section { padding: 100px 0; }
 /* About page extras */
 .about-full { padding: 80px 0; }
 
+.about-full-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 64px;
+  align-items: center;
+}
+
 .about-full-content {
   max-width: 800px;
-  margin: 0 auto;
 }
 
 .about-full-content p {
@@ -1323,6 +1345,33 @@ section { padding: 100px 0; }
   font-weight: 700;
   flex-shrink: 0;
 }
+
+.about-studio-visual {
+  display: grid;
+  gap: 12px;
+}
+
+.studio-visual-main {
+  min-height: 280px;
+  padding: 32px;
+  background: var(--dark-bg);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.studio-visual-main .section-label { color: var(--orange-secondary); }
+.studio-visual-main strong { max-width: 260px; font-size: 1.8rem; line-height: 1.15; position: relative; z-index: 1; }
+.studio-mark { position: absolute; right: -18px; bottom: -42px; color: rgba(240, 88, 39, 0.28); font-size: 12rem; font-weight: 800; line-height: 1; }
+
+.studio-visual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.studio-visual-grid > div { padding: 18px 14px; background: var(--bg-light); border-top: 2px solid var(--orange-primary); }
+.studio-visual-grid span, .studio-visual-grid small { display: block; color: var(--body-text); font-size: 0.7rem; }
+.studio-visual-grid strong { display: block; margin: 16px 0 4px; font-size: 0.95rem; }
 
 .mission-section {
   background: var(--bg-light);
@@ -1634,6 +1683,7 @@ section { padding: 100px 0; }
   .nav-toggle { display: flex; }
 
   .about-grid,
+  .about-full-grid,
   .contact-grid,
   .mission-grid { grid-template-columns: 1fr; gap: 40px; }
 

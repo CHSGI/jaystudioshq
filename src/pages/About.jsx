@@ -15,7 +15,8 @@ export default function About() {
 
       <section className="about-full">
         <div className="container">
-          <Reveal className="about-full-content" animation="fade-up">
+          <div className="about-full-grid">
+            <Reveal className="about-full-content" animation="fade-up">
             <p>Jay Studios is a creative multimedia agency dedicated to helping brands, businesses, and individuals communicate their stories through impactful visuals and strategic content. We combine creativity, innovation, and professionalism to deliver solutions that not only capture attention but also create meaningful connections with audiences.</p>
             <p>Our expertise spans graphic design, motion graphics, photography, videography, production, and social media management, allowing us to provide comprehensive creative services under one roof. Whether it's building a brand from scratch, creating engaging content, or producing high-quality media campaigns, we are committed to delivering excellence at every stage of the creative process.</p>
             <p>At Jay Studios, we believe that every brand has a unique story worth telling. Our mission is to transform ideas into powerful visual experiences that inspire, engage, and drive results. Through collaboration, creativity, and a passion for excellence, we help our clients stand out in an ever-evolving digital world.</p>
@@ -26,7 +27,20 @@ export default function About() {
                 <Reveal key={item} as="li" animation="fade-up" delay={i + 1}>{item}</Reveal>
               ))}
             </ul>
-          </Reveal>
+            </Reveal>
+            <Reveal className="about-studio-visual" animation="fade-left">
+              <div className="studio-visual-main">
+                <span className="section-label">Inside the studio</span>
+                <strong>Ideas, shaped into visual stories.</strong>
+                <span className="studio-mark">JS</span>
+              </div>
+              <div className="studio-visual-grid">
+                <div><span>01</span><strong>Brand</strong><small>Identity systems</small></div>
+                <div><span>02</span><strong>Motion</strong><small>Moving ideas</small></div>
+                <div><span>03</span><strong>Capture</strong><small>Real moments</small></div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 

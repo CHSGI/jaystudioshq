@@ -53,9 +53,10 @@ export default function Portfolio() {
                 animation="scale-in"
                 delay={Math.min(i + 1, 6)}
               >
-                <div className="portfolio-item-bg" style={{ background: item.gradient }}>
+                <a className="portfolio-item-bg" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${item.title} project`} style={{ background: item.gradient }}>
                   <span className="placeholder-icon">{item.icon}</span>
-                </div>
+                  <span className="portfolio-view">View project ↗</span>
+                </a>
                 <div className="portfolio-overlay">
                   <h3>{item.title}</h3>
                   <span>{item.label}</span>

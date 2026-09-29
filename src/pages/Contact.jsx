@@ -47,11 +47,19 @@ export default function Contact() {
               </div>
 
               <div className="contact-detail">
+                <div className="contact-detail-icon">✉</div>
+                <div>
+                  <h4>Email</h4>
+                  <a href="mailto:info@jaystudioshq.com">info@jaystudioshq.com</a>
+                </div>
+              </div>
+
+              <div className="contact-detail">
                 <div className="contact-detail-icon">📱</div>
                 <div>
                   <h4>Social Media</h4>
-                  <a href="https://instagram.com/itz_jaystudios" target="_blank" rel="noopener noreferrer">
-                    Instagram: @itz_jaystudios
+                  <a href="https://instagram.com/jaystudioshq" target="_blank" rel="noopener noreferrer">
+                    Instagram: @jaystudioshq
                   </a>
                 </div>
               </div>
