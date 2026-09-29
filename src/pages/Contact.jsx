@@ -154,7 +154,7 @@ export default function Contact() {
         primaryLabel="Call Us Now"
         secondaryLabel="Follow on Instagram"
         primaryTo="tel:+2348129498476"
-        secondaryTo="https://instagram.com/itz_jaystudios"
+        secondaryTo="https://instagram.com/jaystudioshq"
       />
     </>
   );
