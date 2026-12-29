@@ -205,4 +205,8 @@ img "photography/chemistrydefense/13.jpg" chemistry-it-defense 05
 img "photography/chemistrydefense/14.jpg" chemistry-it-defense 06
 img "photography/chemistrydefense/16.jpg" chemistry-it-defense 07
 
+# About page portrait (sent by the client, Dec 2026)
+echo "site"
+img "site/founder.jpg" site founder
+
 echo "done: $(du -sh "$OUT" | cut -f1) in $OUT"

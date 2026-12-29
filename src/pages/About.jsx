@@ -1,98 +1,89 @@
+import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
-import SectionHeader from '../components/SectionHeader';
-import Reveal from '../components/Reveal';
-import { aboutChecklist, whyChoose, processSteps } from '../data/content';
+import { processSteps } from '../data/content';
+import { mediaUrl } from '../lib/media';
+
+const founder = {
+  name: null, // TODO confirm with client
+  role: 'Founder & creative director', // TODO confirm
+};
+
+// Stills from real projects; each links to its project page.
+const stills = [
+  { slug: 'mrs-aderonke', src: 'media/mrs-aderonke/02-800.webp', w: 640, h: 800, alt: 'Birthday portrait in a yellow gown among palm leaves' },
+  { slug: 'state-youth-assembly', src: 'media/state-youth-assembly/01-800.webp', w: 800, h: 533, alt: 'Speaker on a blue-lit stage at the State Youth Assembly' },
+  { slug: 'outdoor-portraits', src: 'media/outdoor-portraits/01-800.webp', w: 640, h: 800, alt: 'Golden-hour portrait of a woman in sunglasses on a lace blanket' },
+  { slug: 'chemistry-it-defense', src: 'media/chemistry-it-defense/01-800.webp', w: 800, h: 530, alt: 'Student presenting at a whiteboard during a defense' },
+];
 
 export default function About() {
   return (
     <>
       <PageHero
         title="About Jay Studios"
-        description="Transforming ideas into powerful visual experiences that inspire, engage, and drive results."
-        breadcrumb="About Us"
+        description="A multimedia studio in Akure, Nigeria, turning ideas into design, motion, photography and video."
+        breadcrumb="About"
       />
 
-      <section className="about-full">
-        <div className="container">
-          <div className="about-full-grid">
-            <Reveal className="about-full-content" animation="fade-up">
-            <p>Jay Studios is a creative multimedia agency dedicated to helping brands, businesses, and individuals communicate their stories through impactful visuals and strategic content. We combine creativity, innovation, and professionalism to deliver solutions that not only capture attention but also create meaningful connections with audiences.</p>
-            <p>Our expertise spans graphic design, motion graphics, photography, videography, and production, allowing us to provide comprehensive creative services under one roof. Whether it's building a brand from scratch, creating engaging content, or producing high-quality media campaigns, we are committed to delivering excellence at every stage of the creative process.</p>
-            <p>At Jay Studios, we believe that every brand has a unique story worth telling. Our mission is to transform ideas into powerful visual experiences that inspire, engage, and drive results. Through collaboration, creativity, and a passion for excellence, we help our clients stand out in an ever-evolving digital world.</p>
+      <section className="about-story">
+        <div className="container about-story-grid">
+          <figure className="about-portrait">
+            <img
+              src={mediaUrl('media/site/founder.webp')}
+              srcSet={`${mediaUrl('media/site/founder-800.webp')} 800w, ${mediaUrl('media/site/founder.webp')} 1281w`}
+              sizes="(max-width: 860px) 100vw, 40vw"
+              alt={founder.name ? `${founder.name}, ${founder.role} of Jay Studios` : `The ${founder.role.toLowerCase()} of Jay Studios`}
+              width="1281"
+              height="1600"
+            />
+            <figcaption>
+              {founder.name && <strong>{founder.name}</strong>}
+              <span>{founder.role}</span>
+            </figcaption>
+          </figure>
 
-            <h3 style={{ marginTop: 48, marginBottom: 24, fontSize: '1.5rem' }}>Why Contact Jay Studios?</h3>
-            <ul className="checklist">
-              {aboutChecklist.map((item, i) => (
-                <Reveal key={item} as="li" animation="fade-up" delay={i + 1}>{item}</Reveal>
-              ))}
-            </ul>
-            </Reveal>
-            <Reveal className="about-studio-visual" animation="fade-left">
-              <div className="studio-visual-main">
-                <span className="section-label">Inside the studio</span>
-                <strong>Ideas, shaped into visual stories.</strong>
-                <span className="studio-mark">JS</span>
+          <div className="about-story-text">
+            <h2>Every brand has a story worth telling.</h2>
+            <p>Jay Studios helps brands, businesses and individuals tell that story through design, motion graphics, photography, videography and production, all under one roof.</p>
+            <p>From a first logo to a full event package, every project gets the same care: understand the goal, create something original, refine every detail, and deliver work that gets noticed.</p>
+            <dl className="about-aims">
+              <div>
+                <dt>Mission</dt>
+                <dd>To turn ideas into visual experiences that inspire, engage and drive results for every brand we work with.</dd>
               </div>
-              <div className="studio-visual-grid">
-                <div><span>01</span><strong>Brand</strong><small>Identity systems</small></div>
-                <div><span>02</span><strong>Motion</strong><small>Moving ideas</small></div>
-                <div><span>03</span><strong>Capture</strong><small>Real moments</small></div>
+              <div>
+                <dt>Vision</dt>
+                <dd>To be a leading creative multimedia studio in Nigeria, known for excellence and meaningful brand storytelling.</dd>
               </div>
-            </Reveal>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section className="mission-section">
-        <div className="container">
-          <div className="mission-grid">
-            <Reveal className="mission-card" animation="fade-left">
-              <h3>Our Mission</h3>
-              <p>To transform ideas into powerful visual experiences that inspire, engage, and drive results for every brand we work with.</p>
-            </Reveal>
-            <Reveal className="mission-card" animation="fade-right">
-              <h3>Our Vision</h3>
-              <p>To be the leading creative multimedia agency in Nigeria, known for excellence, innovation, and meaningful brand storytelling.</p>
-            </Reveal>
-          </div>
+      <section className="about-stills" aria-label="Recent work">
+        <div className="container about-stills-grid">
+          {stills.map((s) => (
+            <Link key={s.slug} to={`/portfolio/${s.slug}`} className="about-still">
+              <img src={mediaUrl(s.src)} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+            </Link>
+          ))}
         </div>
       </section>
 
-      <section className="why-choose">
+      <section className="about-process">
         <div className="container">
-          <SectionHeader label="Our Values" title="What Sets Us Apart" />
-          <div className="why-grid">
-            {whyChoose.map((item, i) => (
-              <Reveal key={item.title} className="why-card" animation="fade-up" delay={i + 1}>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="process">
-        <div className="container">
-          <SectionHeader
-            label="How We Work"
-            title="Our Creative Process"
-            description="Every successful project begins with understanding the client's vision."
-          />
-          <Reveal className="process-steps" animation="fade-up">
-            {processSteps.map((step, i) => (
-              <Reveal key={step.title} className="process-step" animation="fade-up" delay={i + 1}>
-                <div className="step-number">{step.number}</div>
+          <h2>How we work</h2>
+          <ol className="about-steps">
+            {processSteps.map((step) => (
+              <li key={step.title}>
+                <span>{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
-              </Reveal>
+              </li>
             ))}
-          </Reveal>
+          </ol>
         </div>
       </section>
-
     </>
   );
 }

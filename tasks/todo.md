@@ -90,7 +90,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: each `/services#<id>` anchor scrolls to its section, and every thumbnail opens the right project.
   - Files: `src/pages/Services.jsx`, `src/styles.css`
 
-- [ ] **T11: About page** *(blocked: client photos from T0)*
+- [x] **T11: About page** — founder portrait + 4 project stills; founder name still TODO
   - Acceptance:
     - The logo and "JS" blocks are replaced with at least 4 real photos (compressed with the image rules).
     - The story is tightened, with mission and vision and a condensed process.
