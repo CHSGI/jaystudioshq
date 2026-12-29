@@ -18,7 +18,7 @@ export default function About() {
           <div className="about-full-grid">
             <Reveal className="about-full-content" animation="fade-up">
             <p>Jay Studios is a creative multimedia agency dedicated to helping brands, businesses, and individuals communicate their stories through impactful visuals and strategic content. We combine creativity, innovation, and professionalism to deliver solutions that not only capture attention but also create meaningful connections with audiences.</p>
-            <p>Our expertise spans graphic design, motion graphics, photography, videography, production, and social media management, allowing us to provide comprehensive creative services under one roof. Whether it's building a brand from scratch, creating engaging content, or producing high-quality media campaigns, we are committed to delivering excellence at every stage of the creative process.</p>
+            <p>Our expertise spans graphic design, motion graphics, photography, videography, and production, allowing us to provide comprehensive creative services under one roof. Whether it's building a brand from scratch, creating engaging content, or producing high-quality media campaigns, we are committed to delivering excellence at every stage of the creative process.</p>
             <p>At Jay Studios, we believe that every brand has a unique story worth telling. Our mission is to transform ideas into powerful visual experiences that inspire, engage, and drive results. Through collaboration, creativity, and a passion for excellence, we help our clients stand out in an ever-evolving digital world.</p>
 
             <h3 style={{ marginTop: 48, marginBottom: 24, fontSize: '1.5rem' }}>Why Contact Jay Studios?</h3>

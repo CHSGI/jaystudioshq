@@ -2,7 +2,8 @@ import PageHero from '../components/PageHero';
 import SectionHeader from '../components/SectionHeader';
 import CTA from '../components/CTA';
 import Reveal from '../components/Reveal';
-import { serviceDetails, whyWorkWithUs } from '../data/content';
+import { whyWorkWithUs } from '../data/content';
+import { services } from '../data/site';
 
 export default function Services() {
   return (
@@ -21,7 +22,7 @@ export default function Services() {
         </div>
       </section>
 
-      {serviceDetails.map((service) => (
+      {services.map((service) => (
         <section key={service.id} className="service-detail" id={service.id}>
           <div className="container">
             <Reveal className="service-detail-inner" animation="fade-up">

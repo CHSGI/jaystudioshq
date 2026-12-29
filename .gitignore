@@ -2,3 +2,4 @@ node_modules/
 dist/
 assets/portfolio/
 .DS_Store
+.playwright-mcp/

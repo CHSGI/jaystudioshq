@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import SocialIcons from './SocialIcons';
+import { contact } from '../data/site';
 
 export default function Footer() {
   return (
@@ -8,11 +10,7 @@ export default function Footer() {
           <div className="footer-brand">
             <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" />
             <p>A creative multimedia agency dedicated to helping brands communicate through impactful visuals and strategic content.</p>
-            <div className="footer-social">
-              <a href="https://instagram.com/jaystudioshq" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-              <a href="https://facebook.com/jaystudioshq" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
-              <a href="https://threads.net/@jaystudioshq" target="_blank" rel="noopener noreferrer" aria-label="Threads">TH</a>
-            </div>
+            <SocialIcons />
           </div>
           <div className="footer-col">
             <h4>Quick Links</h4>
@@ -35,9 +33,9 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Contact</h4>
             <ul>
-              <li><a href="tel:+2348129498476">+234 812 949 8476</a></li>
-              <li>Akure, Ondo State</li>
-              <li>Nigeria</li>
+              <li><a href={contact.phoneHref}>{contact.phone}</a></li>
+              <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li>{contact.location}</li>
               <li><Link to="/contact">Get in Touch →</Link></li>
             </ul>
           </div>

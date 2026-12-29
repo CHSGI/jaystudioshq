@@ -25,7 +25,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: running the script twice gives the same result. `du -sh public/media/*` is within budget. Spot-check 3 files by eye.
   - Files: `scripts/encode-media.sh`, `public/media/**`
 
-- [ ] **T3: Site data and social icons**
+- [x] **T3: Site data and social icons**
   - Acceptance:
     - `src/data/site.js` holds the phone, email, location, social links (IG, FB, Threads) and the 5 services.
     - `SocialIcons` renders inline SVG logos with `aria-label`s.

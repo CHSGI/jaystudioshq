@@ -3,7 +3,6 @@ export const heroTags = [
   'Motion Graphics',
   'Photography',
   'Videography',
-  'Social Media',
   'Production',
 ];
 
@@ -13,7 +12,6 @@ export const homeServices = [
   { icon: '📸', title: 'Photography', description: 'High-quality photography that captures moments, products, and personalities with excellence.' },
   { icon: '🎥', title: 'Videography', description: 'Professional video production for businesses, events, campaigns, and digital marketing.' },
   { icon: '🎛️', title: 'Production', description: 'End-to-end media production services, from planning and scripting to execution and delivery.' },
-  { icon: '📱', title: 'Social Media Management', description: 'Strategic content creation and management that helps brands grow and connect with their audience.' },
 ];
 
 export const whyChoose = [
@@ -42,51 +40,6 @@ export const aboutChecklist = [
   'Tailored Project Approach',
   'Dedicated Client Support',
   'High-Quality Deliverables',
-];
-
-export const serviceDetails = [
-  {
-    id: 'graphic-design',
-    icon: '🎨',
-    title: 'Graphic Design',
-    description: 'Strong brands begin with strong visuals. We create compelling designs that communicate your message clearly and leave a lasting impression.',
-    offers: ['Brand Identity Design', 'Logo Design', 'Flyers & Posters', 'Social Media Graphics', 'Brochures & Company Profiles', 'Event Branding Materials', 'Print Design'],
-  },
-  {
-    id: 'motion-graphics',
-    icon: '🎬',
-    title: 'Motion Graphics',
-    description: 'Bring your ideas to life through engaging animations and visual storytelling that capture attention and improve audience engagement.',
-    offers: ['Promotional Videos', 'Animated Advertisements', 'Social Media Motion Content', 'Explainer Videos', 'Text Animations', 'Brand Intro & Outro Videos'],
-  },
-  {
-    id: 'photography',
-    icon: '📸',
-    title: 'Photography',
-    description: 'Professional photography services that help individuals and businesses showcase their products, services, events, and personalities with confidence.',
-    offers: ['Corporate Photography', 'Event Photography', 'Product Photography', 'Portrait Sessions', 'Brand Photography', 'Commercial Photography'],
-  },
-  {
-    id: 'videography',
-    icon: '🎥',
-    title: 'Videography',
-    description: 'We create high-quality video content that tells stories, promotes brands, and connects with audiences across multiple platforms.',
-    offers: ['Corporate Videos', 'Event Coverage', 'Promotional Videos', 'Documentary Production', 'Interview Sessions', 'Social Media Video Content'],
-  },
-  {
-    id: 'production',
-    icon: '🎛️',
-    title: 'Production',
-    description: 'From concept development to final delivery, we manage every stage of the production process to ensure outstanding results.',
-    offers: ['Pre-Production Planning', 'Script Development', 'Content Direction', 'Video Production', 'Project Coordination', 'Post-Production Services'],
-  },
-  {
-    id: 'social-media',
-    icon: '📱',
-    title: 'Social Media Management',
-    description: 'Build a stronger online presence with strategic content planning, audience engagement, and brand-focused social media management.',
-    offers: ['Content Strategy', 'Content Creation', 'Account Management', 'Content Scheduling', 'Community Engagement', 'Performance Reporting'],
-  },
 ];
 
 export const whyWorkWithUs = [
@@ -129,16 +82,6 @@ export const testimonials = [
   { quote: 'Jay Studios transformed our brand identity completely. Their attention to detail and creative vision exceeded our expectations.', initial: 'A', name: 'Client Name', role: 'Brand Owner' },
   { quote: 'Professional, timely, and incredibly talented. The video production quality was outstanding and helped us reach a wider audience.', initial: 'B', name: 'Client Name', role: 'Event Organizer' },
   { quote: 'From social media management to photography, Jay Studios handles everything. A true all-in-one creative partner.', initial: 'C', name: 'Client Name', role: 'Business Owner' },
-];
-
-export const serviceOptions = [
-  { value: 'graphic-design', label: 'Graphic Design' },
-  { value: 'motion-graphics', label: 'Motion Graphics' },
-  { value: 'photography', label: 'Photography' },
-  { value: 'videography', label: 'Videography' },
-  { value: 'production', label: 'Production' },
-  { value: 'social-media', label: 'Social Media Management' },
-  { value: 'multiple', label: 'Multiple Services' },
 ];
 
 export const budgetOptions = [

@@ -786,16 +786,17 @@ section { padding: 100px 0; }
 
 .footer-col a:hover { color: var(--orange-secondary); }
 
-.footer-social {
+.social-icons {
   display: flex;
   gap: 12px;
   margin-top: 16px;
+  list-style: none;
 }
 
-.footer-social a {
+.social-icons a {
   width: 40px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(128, 128, 128, 0.14);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -803,7 +804,7 @@ section { padding: 100px 0; }
   transition: all var(--transition);
 }
 
-.footer-social a:hover {
+.social-icons a:hover {
   background: var(--orange-primary);
   color: var(--white);
   transform: translateY(-2px);

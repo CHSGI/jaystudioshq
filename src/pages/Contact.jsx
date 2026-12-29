@@ -3,7 +3,14 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import CTA from '../components/CTA';
 import Reveal from '../components/Reveal';
-import { serviceOptions, budgetOptions } from '../data/content';
+import SocialIcons from '../components/SocialIcons';
+import { budgetOptions } from '../data/content';
+import { contact, services, socials } from '../data/site';
+
+const serviceOptions = [
+  ...services.map(({ id, title }) => ({ value: id, label: title })),
+  { value: 'multiple', label: 'Multiple Services' },
+];
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -19,7 +26,7 @@ export default function Contact() {
     <>
       <PageHero
         title="Let's Bring Your Vision to Life"
-        description="Whether you need graphic design, motion graphics, photography, videography, production, or social media management, we're ready to help."
+        description="Whether you need graphic design, motion graphics, photography, videography, or production, we're ready to help."
         breadcrumb="Contact"
       />
 
@@ -34,7 +41,7 @@ export default function Contact() {
                 <div className="contact-detail-icon">📞</div>
                 <div>
                   <h4>Phone</h4>
-                  <a href="tel:+2348129498476">+234 812 949 8476</a>
+                  <a href={contact.phoneHref}>{contact.phone}</a>
                 </div>
               </div>
 
@@ -42,7 +49,7 @@ export default function Contact() {
                 <div className="contact-detail-icon">📍</div>
                 <div>
                   <h4>Location</h4>
-                  <p>Akure, Ondo State, Nigeria</p>
+                  <p>{contact.location}</p>
                 </div>
               </div>
 
@@ -50,17 +57,15 @@ export default function Contact() {
                 <div className="contact-detail-icon">✉</div>
                 <div>
                   <h4>Email</h4>
-                  <a href="mailto:info@jaystudioshq.com">info@jaystudioshq.com</a>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </div>
               </div>
 
               <div className="contact-detail">
                 <div className="contact-detail-icon">📱</div>
                 <div>
-                  <h4>Social Media</h4>
-                  <a href="https://instagram.com/jaystudioshq" target="_blank" rel="noopener noreferrer">
-                    Instagram: @jaystudioshq
-                  </a>
+                  <h4>Follow @jaystudioshq</h4>
+                  <SocialIcons />
                 </div>
               </div>
 
@@ -153,8 +158,8 @@ export default function Contact() {
       <CTA
         primaryLabel="Call Us Now"
         secondaryLabel="Follow on Instagram"
-        primaryTo="tel:+2348129498476"
-        secondaryTo="https://instagram.com/jaystudioshq"
+        primaryTo={contact.phoneHref}
+        secondaryTo={socials[0].href}
       />
     </>
   );
