@@ -51,7 +51,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `npm run dev` shows the new navbar and footer on every route. No horizontal scroll at 360 px.
   - Files: `index.html`, `src/styles.css`, `src/components/Navbar.jsx`, `src/components/Footer.jsx`
 
-- [ ] **T6: Shared media components**
+- [x] **T6: Shared media components**
   - Acceptance:
     - `ProjectCard`: cover image, plus a preview loop that plays on hover or when in view, and doesn't autoplay under reduced motion.
     - `PreviewVideo`: muted and `playsinline`, loads only once near the viewport.

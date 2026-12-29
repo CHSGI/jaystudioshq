@@ -378,6 +378,125 @@ p { text-wrap: pretty; }
   .footer-bottom { flex-direction: column; }
 }
 
+/* Project card */
+.project-card { display: block; color: var(--text); }
+.project-card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--card-ratio, 4 / 3);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.project-card-media img,
+.preview-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-card-media img { transition: transform 0.8s var(--ease); }
+.project-card:hover .project-card-media img { transform: scale(1.04); }
+.preview-video { opacity: 0; transition: opacity 0.4s var(--ease); }
+.preview-video.is-playing { opacity: 1; }
+.project-card-meta { padding-top: 14px; }
+.project-card-meta h3 { font-size: var(--fs-h3); transition: color var(--transition); }
+.project-card-meta span { display: block; margin-top: 4px; font-size: var(--fs-small); color: var(--text-faint); }
+.project-card:hover h3 { color: var(--accent); }
+.project-card:focus-visible { outline: none; }
+.project-card:focus-visible .project-card-media { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Video player (poster first, MP4 on demand) */
+.video-player { margin: 0; }
+.video-player-frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #000; }
+.video-player-frame video,
+.video-player-start,
+.video-player-start img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.video-player-frame video { object-fit: contain; background: #000; }
+.video-player-start { padding: 0; border: 0; background: #000; cursor: pointer; }
+.video-player-start img { object-fit: cover; transition: transform 0.8s var(--ease); }
+.video-player-start:hover img { transform: scale(1.03); }
+.video-player-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  transition: transform var(--transition);
+}
+.video-player-icon svg { margin-left: 3px; }
+.video-player-start:hover .video-player-icon,
+.video-player-start:focus-visible .video-player-icon { transform: scale(1.08); }
+.video-player figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--text-faint); }
+
+/* Lightbox (native dialog) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(6, 6, 6, 0.95);
+  color: var(--text);
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.6); }
+.lightbox[open] { display: flex; flex-direction: column; }
+.lightbox-figure {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px var(--gutter) 8px;
+  touch-action: pan-y;
+}
+.lightbox-figure img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  user-select: none;
+}
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px var(--gutter) max(16px, env(safe-area-inset-bottom));
+}
+.lightbox-count { margin-right: auto; font-size: var(--fs-small); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.lightbox-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+.lightbox-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lightbox-close { margin-left: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card-media img,
+  .video-player-start img { transition: none; }
+}
+
 /* ==========================================================================
    Page sections (legacy, rebuilt task by task)
    ========================================================================== */

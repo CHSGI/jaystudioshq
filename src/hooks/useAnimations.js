@@ -1,6 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useReveal(options = {}) {
+// Reactive window.matchMedia, e.g. useMediaQuery('(prefers-reduced-motion: reduce)')
+export function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setMatches(mql.matches);
+    onChange();
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, [query]);
+
+  return matches;
+}
+
+export const useReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)');
+
+export function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -15,12 +32,12 @@ export function useReveal(options = {}) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -50px 0px', ...options }
+      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [options]);
+  }, []);
 
   return [ref, visible];
 }
