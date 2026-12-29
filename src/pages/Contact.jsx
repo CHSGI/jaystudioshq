@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import CTA from '../components/CTA';
 import Reveal from '../components/Reveal';
@@ -14,6 +14,8 @@ const serviceOptions = [
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const requested = useSearchParams()[0].get('service');
+  const presetService = serviceOptions.some((o) => o.value === requested) ? requested : '';
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -108,7 +110,7 @@ export default function Contact() {
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="service">Service Required</label>
-                    <select id="service" name="service" defaultValue="" required>
+                    <select id="service" name="service" defaultValue={presetService} required>
                       <option value="" disabled>Select a service</option>
                       {serviceOptions.map(({ value, label }) => (
                         <option key={value} value={value}>{label}</option>

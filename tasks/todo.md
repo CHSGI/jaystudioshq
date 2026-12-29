@@ -60,7 +60,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: try each on a test page in dev with keyboard only and with reduced motion on. The network panel shows no video requests before scrolling or clicking.
   - Files: `src/components/{ProjectCard,PreviewVideo,Lightbox,VideoPlayer}.jsx`, `src/styles.css`
 
-- [ ] **T7: Project page `/portfolio/:slug`**
+- [x] **T7: Project page `/portfolio/:slug`**
   - Acceptance:
     - Spec R4 is met: details, media in order, portrait media in columns, the lightbox, next and previous links, and a call to action that goes to `/contact?service=`.
     - Each project sets its own page title and meta description.

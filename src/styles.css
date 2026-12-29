@@ -497,6 +497,36 @@ p { text-wrap: pretty; }
   .video-player-start img { transition: none; }
 }
 
+/* Project page (T7) */
+.page-hero .eyebrow { margin-bottom: 14px; font-size: 0.75rem; color: var(--accent); }
+.project-details { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 32px 0 0; }
+.project-details dt { font-size: var(--fs-small); color: var(--text-faint); }
+.project-details dd { margin: 2px 0 0; font-weight: 500; }
+
+.project-media { padding: clamp(40px, 6vw, 80px) 0; }
+.project-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(12px, 2vw, 24px); align-items: start; }
+.project-item { grid-column: span 3; min-width: 0; }
+.project-item.is-lead { grid-column: 1 / -1; }
+.project-item.is-tall { grid-column: span 2; }
+.project-image { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--surface); cursor: zoom-in; }
+.project-image img { display: block; width: 100%; height: auto; transition: transform 0.8s var(--ease); }
+.project-image:hover img { transform: scale(1.02); }
+@media (max-width: 640px) {
+  .project-item, .project-item.is-wide { grid-column: 1 / -1; }
+  .project-item.is-tall, .project-item.is-square { grid-column: span 3; }
+}
+
+.project-footer { padding: 0 0 clamp(64px, 8vw, 112px); }
+.project-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(28px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.project-cta h2 { font-size: var(--fs-h2); }
+.project-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.project-pager a { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color var(--transition); }
+.project-pager a:hover, .project-pager a:focus-visible { border-color: var(--accent); }
+.project-pager a[rel="next"] { text-align: right; }
+.project-pager span { font-size: var(--fs-small); color: var(--text-faint); }
+.project-pager strong { font-family: var(--font-display); font-size: var(--fs-h3); }
+@media (prefers-reduced-motion: reduce) { .project-image img { transition: none; } }
+
 /* ==========================================================================
    Page sections (legacy, rebuilt task by task)
    ========================================================================== */
