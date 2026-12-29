@@ -85,7 +85,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: Lighthouse mobile on `npm run preview` shows ≥ 85 for performance and LCP under 2.5 s. The network panel shows ≤ 2 MB loaded with no interaction.
   - Files: `src/pages/Home.jsx`, `src/data/content.js`, `src/components/StatCounter.jsx` (delete), `src/styles.css`
 
-- [ ] **T10: Services page**
+- [x] **T10: Services page**
   - Acceptance: five services, each with a description, its offer list and 2–3 related project thumbnails linking to their project pages.
   - Verify: each `/services#<id>` anchor scrolls to its section, and every thumbnail opens the right project.
   - Files: `src/pages/Services.jsx`, `src/styles.css`

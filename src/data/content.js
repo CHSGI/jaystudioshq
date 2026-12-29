@@ -20,15 +20,6 @@ export const aboutChecklist = [
   'High-Quality Deliverables',
 ];
 
-export const whyWorkWithUs = [
-  { icon: '👥', title: 'Creative & Experienced Team', description: 'Skilled professionals passionate about delivering exceptional creative work.' },
-  { icon: '⭐', title: 'High-Quality Deliverables', description: 'Every project meets our rigorous standards for quality and impact.' },
-  { icon: '🎯', title: 'Strategic Brand Focus', description: 'Solutions designed with your brand goals and audience in mind.' },
-  { icon: '⏱️', title: 'Timely Execution', description: 'We respect deadlines and deliver projects on schedule.' },
-  { icon: '💬', title: 'Personalized Support', description: 'Dedicated client support throughout every stage of your project.' },
-  { icon: '🔄', title: 'End-to-End Solutions', description: 'Complete multimedia services from concept to final delivery.' },
-];
-
 export const budgetOptions = [
   { value: 'under-100k', label: 'Under ₦100,000' },
   { value: '100k-500k', label: '₦100,000 – ₦500,000' },

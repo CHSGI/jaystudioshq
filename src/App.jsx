@@ -18,11 +18,14 @@ const titles = {
 };
 
 function TitleSync() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     document.title = titles[pathname] || 'Jay Studios';
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    // BrowserRouter doesn't scroll to #anchors itself
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 }
 

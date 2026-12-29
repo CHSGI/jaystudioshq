@@ -1,69 +1,51 @@
+import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
-import SectionHeader from '../components/SectionHeader';
-import CTA from '../components/CTA';
-import Reveal from '../components/Reveal';
-import { whyWorkWithUs } from '../data/content';
+import ProjectCard from '../components/ProjectCard';
 import { services } from '../data/site';
+import { getProject, projects } from '../data/projects';
+
+// Production has no portfolio category: show the projects that were full productions.
+const productionWork = ['mid-year-praise-2026', 'chsg-videography', 'chsg-motion']; // TODO confirm with client
+
+const relatedFor = (id) =>
+  id === 'production'
+    ? productionWork.map(getProject)
+    : projects.filter((p) => p.category === id).slice(0, 3);
 
 export default function Services() {
   return (
     <>
       <PageHero
-        title="Our Services"
-        description="Creative solutions designed to help your brand grow, engage, and succeed."
+        title="Services"
+        description="Design, motion, photography and video, planned and produced in-house from brief to delivery."
         breadcrumb="Services"
       />
 
-      <section className="about-full" style={{ paddingBottom: 40 }}>
-        <div className="container">
-          <Reveal className="about-full-content" animation="fade-up" style={{ textAlign: 'center' }}>
-            <p>At Jay Studios, we provide a wide range of multimedia and digital services tailored to help businesses, organizations, and personal brands build a strong presence, engage their audience, and achieve their goals. Our team combines creativity, strategy, and technical expertise to deliver results-driven solutions that make an impact.</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {services.map((service) => (
-        <section key={service.id} className="service-detail" id={service.id}>
-          <div className="container">
-            <Reveal className="service-detail-inner" animation="fade-up">
-              <div>
-                <div className="service-detail-icon">{service.icon}</div>
-                <h2>{service.title}</h2>
-                <p>{service.description}</p>
-              </div>
-              <div className="offer-list">
-                <h3>What We Offer</h3>
-                <ul>
-                  {service.offers.map((offer) => (
-                    <li key={offer}>{offer}</li>
-                  ))}
+      {services.map((service, i) => {
+        const related = relatedFor(service.id);
+        return (
+          <section key={service.id} id={service.id} className="service-block">
+            <div className="container">
+              <div className="service-block-head">
+                <div>
+                  <span className="service-block-num">{String(i + 1).padStart(2, '0')}</span>
+                  <h2>{service.title}</h2>
+                  <p>{service.description}</p>
+                  <Link to={`/contact?service=${service.id}`} className="text-link">Start a {service.title.toLowerCase()} project →</Link>
+                </div>
+                <ul className="service-offers">
+                  {service.offers.map((offer) => <li key={offer}>{offer}</li>)}
                 </ul>
               </div>
-            </Reveal>
-          </div>
-        </section>
-      ))}
-
-      <section className="why-banner">
-        <div className="container">
-          <SectionHeader label="Why Us" title="Why Work With Jay Studios?" />
-          <div className="why-banner-grid">
-            {whyWorkWithUs.map((item, i) => (
-              <Reveal key={item.title} className="why-banner-item" animation="scale-in" delay={i + 1}>
-                <div className="icon">{item.icon}</div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CTA
-        title="Let's Create Something Extraordinary"
-        description="Whether you're building a new brand, promoting a product, documenting an event, or growing your digital presence, Jay Studios is ready to help bring your vision to life."
-        primaryLabel="Get Started"
-      />
+              {related.length > 0 && (
+                <div className="service-work">
+                  {related.map((p) => <ProjectCard key={p.slug} project={p} />)}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 }
