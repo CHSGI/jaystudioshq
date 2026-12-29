@@ -68,7 +68,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: open all 8 projects directly by URL, and check one portrait-heavy project (`chsg-videography`) on a phone.
   - Files: `src/pages/Project.jsx`, `src/App.jsx`, `src/styles.css`
 
-- [ ] **T8: Portfolio index `/portfolio`**
+- [x] **T8: Portfolio index `/portfolio`**
   - Acceptance:
     - The grid shows every project, with the filter kept in `?c=`.
     - Empty categories (Photography, for now) are hidden.
