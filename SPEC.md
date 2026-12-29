@@ -139,13 +139,13 @@ export const projects = [
     year: 2026,
     summary: 'Full brand identity for …',
     featured: true,
-    cover: 'media/loore/cover.webp',
-    preview: null,                       // 'media/<slug>/preview.mp4' for motion/video
+    cover: { src: 'media/loore/cover.webp', w: 1280, h: 720 },
+    preview: 'media/loore/preview.mp4',  // silent 8 s loop for tiles; null for image-only projects
     media: [
-      { type: 'image', src: 'media/loore/01.webp', alt: 'Loore logo on packaging' },
-      { type: 'video', src: 'media/loore/preview.mp4', poster: 'media/loore/poster.webp' },
-      { type: 'embed', provider: 'youtube', id: 'XXXXXXXXXXX', poster: 'media/loore/poster.webp' },
+      { type: 'image', src: 'media/loore/shirt.webp', srcSmall: 'media/loore/shirt-800.webp', w: 1600, h: 1600, alt: 'Black T-shirt with the Loore logomark' },
+      { type: 'video', src: 'media/loore/reveal.mp4', poster: 'media/loore/reveal.webp', w: 1280, h: 720, caption: 'Logo reveal' },
     ],
+    // Full videos are self-hosted 720p (decided 29 Dec 2026); no YouTube/Vimeo embeds.
   },
 ];
 ```

@@ -34,7 +34,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `grep -rn "Social Media Management\|IG<\|FB<\|TH<" src` is empty. Each of the three links opens the right profile.
   - Files: `src/data/site.js`, `src/components/SocialIcons.jsx`, `src/components/Footer.jsx`, `src/data/content.js`, `index.html`
 
-- [ ] **T4: Project data and media check**
+- [x] **T4: Project data and media check**
   - Acceptance:
     - `src/data/projects.js` follows the spec's schema for the 8 projects in the plan table, with draft summaries marked `// TODO confirm`.
     - `scripts/check-media.mjs` fails on a missing file or a duplicate slug.
