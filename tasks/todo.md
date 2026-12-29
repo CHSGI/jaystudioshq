@@ -18,7 +18,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `npm run build && npm run preview`. Opening `/about` and `/nope` directly gives the page and the 404 page. `git status` shows no `dist/` and no `assets/portfolio/`.
   - Files: `.gitignore`, `vite.config.js`, `public/.htaccess`, `src/App.jsx`, `src/pages/NotFound.jsx`
 
-- [ ] **T2: Encode all media** *(after the full-video decision in plan.md)*
+- [x] **T2: Encode all media** *(after the full-video decision in plan.md)*
   - Acceptance:
     - `scripts/encode-media.sh` turns everything in `assets/portfolio/` into `public/media/<slug>/` (WebP images, preview loops, posters, full videos) and cuts `public/media/site/showreel{,-480}.mp4`.
     - Every output stays within the media budgets in plan.md.
