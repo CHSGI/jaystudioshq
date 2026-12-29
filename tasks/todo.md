@@ -77,7 +77,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `/portfolio?c=motion-graphics` opened directly shows the right filter. `grep -rn "drive.google\|pixieset\|Client Name" src` is empty.
   - Files: `src/pages/Portfolio.jsx`, `src/data/content.js`, `src/styles.css`
 
-- [ ] **T9: Home page**
+- [x] **T9: Home page**
   - Acceptance:
     - Showreel hero (480p on mobile, poster only under reduced motion), a one-line statement, "View work" and "Start a project".
     - Featured projects, a compact services row and the closing call to action.

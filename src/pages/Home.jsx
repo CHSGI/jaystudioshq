@@ -1,142 +1,102 @@
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Reveal from '../components/Reveal';
-import StatCounter from '../components/StatCounter';
-import SectionHeader from '../components/SectionHeader';
-import CTA from '../components/CTA';
-import { heroTags, homeServices, whyChoose, processSteps, stats } from '../data/content';
+import ProjectCard from '../components/ProjectCard';
+import { projects } from '../data/projects';
+import { services } from '../data/site';
+import { mediaUrl } from '../lib/media';
+import { useReducedMotion } from '../hooks/useAnimations';
 
-export default function Home() {
-  const heroImgRef = useRef(null);
+const featured = projects.filter((p) => p.featured);
+const poster = mediaUrl('media/site/showreel.webp');
 
-  useEffect(() => {
-    const img = heroImgRef.current;
-    if (!img) return;
+// Muted background loop. Poster only under reduced motion; 480p source on small screens.
+function Showreel() {
+  const reduced = useReducedMotion();
+  const videoRef = useRef(null);
+  const [paused, setPaused] = useState(false);
 
-    const onScroll = () => {
-      if (window.scrollY < window.innerHeight) {
-        img.style.transform = `translateY(${window.scrollY * 0.12}px)`;
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const toggle = () => {
+    const v = videoRef.current;
+    if (v.paused) v.play(); else v.pause();
+  };
 
   return (
+    <div className="showreel">
+      <img src={poster} alt="" width="1280" height="720" fetchPriority="high" />
+      {!reduced && (
+        <>
+          <video
+            ref={videoRef}
+            muted
+            loop
+            autoPlay
+            playsInline
+            poster={poster}
+            aria-hidden="true"
+            onPlay={() => setPaused(false)}
+            onPause={() => setPaused(true)}
+          >
+            <source src={mediaUrl('media/site/showreel-480.mp4')} type="video/mp4" media="(max-width: 720px)" />
+            <source src={mediaUrl('media/site/showreel.mp4')} type="video/mp4" />
+          </video>
+          <button type="button" className="showreel-toggle" onClick={toggle} aria-label={paused ? 'Play showreel' : 'Pause showreel'}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d={paused ? 'M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'} />
+            </svg>
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
     <>
-      <header className="hero">
-        <div className="hero-bg" />
-        <div className="hero-grid" />
-        <div className="container">
-          <div className="hero-content">
-            <div className="hero-badge">Creative Multimedia Agency</div>
-            <h1>We Bring Brands to Life Through <span>Creative Media</span></h1>
-            <p className="hero-desc">
-              From strategy to execution, Jay Studios helps businesses, organizations, and individuals stand out with compelling visuals, engaging content, and powerful digital experiences.
-            </p>
-            <div className="hero-tags">
-              {heroTags.map((tag) => (
-                <span key={tag} className="hero-tag">{tag}</span>
-              ))}
-            </div>
-            <div className="hero-actions">
-              <Link to="/contact" className="btn btn-primary">Start a Project</Link>
-              <Link to="/portfolio" className="btn btn-outline">View Our Portfolio</Link>
-            </div>
+      <header className="home-hero">
+        <Showreel />
+        <div className="container home-hero-content">
+          <p className="eyebrow">Jay Studios · Akure, Nigeria</p>
+          <h1>Design, motion and video that make brands move.</h1>
+          <div className="home-hero-actions">
+            <Link to="/portfolio" className="btn btn-primary">View work</Link>
+            <Link to="/contact" className="btn btn-outline">Start a project</Link>
           </div>
-        </div>
-        <div className="hero-visual">
-          <img ref={heroImgRef} src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios Logo" />
         </div>
       </header>
 
-      <section className="about-preview">
+      <section className="home-section">
         <div className="container">
-          <div className="about-grid">
-            <Reveal className="about-visual" animation="fade-right">
-              <div className="about-image-wrap">
-                <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" />
-              </div>
-              <div className="about-accent" />
-              <div className="about-stats">
-                {stats.map((stat) => (
-                  <StatCounter key={stat.label} {...stat} />
-                ))}
-              </div>
-            </Reveal>
-            <Reveal className="about-content" animation="fade-left">
-              <span className="section-label">About Jay Studios</span>
-              <h2>Creativity Meets Strategy</h2>
-              <p>At Jay Studios, creativity meets strategy. We are a multimedia agency dedicated to helping brands communicate effectively through design, visual storytelling, and digital media.</p>
-              <p>Whether you're launching a new business, growing an existing brand, or promoting an event, our team creates content and experiences that capture attention, build trust, and drive results.</p>
-              <Link to="/about" className="btn btn-outline-dark" style={{ marginTop: 24 }}>Learn More</Link>
-            </Reveal>
+          <div className="home-section-head">
+            <h2>Featured work</h2>
+            <Link to="/portfolio" className="text-link">All projects →</Link>
           </div>
-        </div>
-      </section>
-
-      <section className="services">
-        <div className="container">
-          <SectionHeader
-            label="What We Do"
-            title="Our Services"
-            description="Comprehensive creative solutions designed to help your brand grow, engage, and succeed."
-          />
-          <div className="services-grid">
-            {homeServices.map((service, i) => (
-              <Reveal key={service.title} className="service-card" animation="scale-in" delay={i + 1}>
-                <div className="service-icon">{service.icon}</div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </Reveal>
+          <div className="featured-grid">
+            {featured.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} className={i === 0 ? 'is-lead' : ''} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="why-choose">
+      <section className="home-section home-services">
         <div className="container">
-          <SectionHeader label="Why Us" title="Why Choose Jay Studios?" />
-          <div className="why-grid">
-            {whyChoose.map((item, i) => (
-              <Reveal
-                key={item.title}
-                className="why-card"
-                animation={i % 2 === 0 ? 'fade-left' : 'fade-right'}
-                delay={i + 1}
-              >
-                <div className="why-icon">{item.icon}</div>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="home-section-head">
+            <h2>What we do</h2>
+            <Link to="/services" className="text-link">Services →</Link>
           </div>
-        </div>
-      </section>
-
-      <section className="process">
-        <div className="container">
-          <SectionHeader
-            label="How We Work"
-            title="Our Process"
-            description="Every successful project begins with understanding your vision."
-          />
-          <Reveal className="process-steps" animation="fade-up">
-            {processSteps.map((step, i) => (
-              <Reveal key={step.title} className="process-step" animation="fade-up" delay={i + 1}>
-                <div className="step-number">{step.number}</div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </Reveal>
+          <ul className="services-row">
+            {services.map(({ id, title, offers }) => (
+              <li key={id}>
+                <Link to={`/services#${id}`}>
+                  <h3>{title}</h3>
+                  <p>{offers.slice(0, 3).join(' · ')}</p>
+                </Link>
+              </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
       </section>
-
-      <CTA />
     </>
   );
 }

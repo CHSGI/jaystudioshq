@@ -39,7 +39,7 @@ export default function Navbar() {
       <header className={`navbar${solid ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
         <div className="container nav-inner">
           <Link to="/" className="nav-logo" aria-label="Jay Studios home">
-            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="40" height="40" />
+            <img src={`${import.meta.env.BASE_URL}logo-96.webp`} alt="" width="40" height="40" />
           </Link>
           <nav id="site-menu" className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main">
             {links.map(({ to, label }) => (

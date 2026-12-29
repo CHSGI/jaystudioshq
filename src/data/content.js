@@ -1,19 +1,3 @@
-export const heroTags = [
-  'Graphic Design',
-  'Motion Graphics',
-  'Photography',
-  'Videography',
-  'Production',
-];
-
-export const homeServices = [
-  { icon: '🎨', title: 'Graphic Design', description: 'Professional designs that strengthen your brand identity and leave lasting impressions.' },
-  { icon: '🎬', title: 'Motion Graphics', description: 'Creative animated content that transforms ideas into engaging visual stories.' },
-  { icon: '📸', title: 'Photography', description: 'High-quality photography that captures moments, products, and personalities with excellence.' },
-  { icon: '🎥', title: 'Videography', description: 'Professional video production for businesses, events, campaigns, and digital marketing.' },
-  { icon: '🎛️', title: 'Production', description: 'End-to-end media production services, from planning and scripting to execution and delivery.' },
-];
-
 export const whyChoose = [
   { icon: '✦', title: 'Creative Excellence', description: 'Every project is approached with originality, professionalism, and attention to detail.' },
   { icon: '📈', title: 'Results-Driven Approach', description: 'We create media solutions designed to help brands grow, engage, and succeed.' },
@@ -26,12 +10,6 @@ export const processSteps = [
   { number: '02', title: 'Create', description: 'Our team develops creative solutions tailored to your brand.' },
   { number: '03', title: 'Refine', description: 'We review, improve, and perfect every detail.' },
   { number: '04', title: 'Deliver', description: 'Your project is launched with quality, impact, and excellence.' },
-];
-
-export const stats = [
-  { value: 6, suffix: '+', label: 'Core Services' },
-  { value: 100, suffix: '%', label: 'Client Focus' },
-  { value: null, display: '360°', label: 'Creative Solutions' },
 ];
 
 export const aboutChecklist = [

@@ -16,7 +16,7 @@ export default function Footer() {
 
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" width="40" height="40" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}logo-96.webp`} alt="Jay Studios" width="40" height="40" loading="lazy" />
             <p>A creative multimedia studio in Akure, telling brand stories through design, motion, photography and video.</p>
             <SocialIcons />
           </div>

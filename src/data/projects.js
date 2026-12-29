@@ -82,7 +82,7 @@ export const projects = [
     year: 2026, // TODO confirm (flyer date: 12 June 2026)
     summary: 'Event branding for an all-white praise party: the main event flyer, a call for sponsors and a series of confirmed-guest announcements.', // TODO confirm
     featured: true,
-    cover: cover('victorious-in-praise', [1280, 1600], 'vip-1.webp'),
+    cover: cover('victorious-in-praise', [640, 800], 'vip-1-800.webp'),
     preview: null,
     media: [
       image('victorious-in-praise', 'vip-1', [1280, 1600], 'Victorious In Praise main event flyer with golden horns and a talking drum'),
