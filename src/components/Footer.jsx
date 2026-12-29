@@ -1,33 +1,40 @@
 import { Link } from 'react-router-dom';
 import SocialIcons from './SocialIcons';
-import { contact } from '../data/site';
+import { contact, services } from '../data/site';
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="footer-cta">
+          <p className="eyebrow">Have a project in mind?</p>
+          <Link to="/contact" className="footer-cta-title">
+            Let&apos;s make something <span>remarkable.</span>
+          </Link>
+          <a href={`mailto:${contact.email}`} className="footer-email">{contact.email}</a>
+        </div>
+
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" />
-            <p>A creative multimedia agency dedicated to helping brands communicate through impactful visuals and strategic content.</p>
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Jay Studios" width="40" height="40" loading="lazy" />
+            <p>A creative multimedia studio in Akure, telling brand stories through design, motion, photography and video.</p>
             <SocialIcons />
           </div>
-          <div className="footer-col">
-            <h4>Quick Links</h4>
+          <nav className="footer-col" aria-label="Footer">
+            <h4>Explore</h4>
             <ul>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/services">Services</Link></li>
               <li><Link to="/portfolio">Portfolio</Link></li>
+              <li><Link to="/services">Services</Link></li>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
             </ul>
-          </div>
+          </nav>
           <div className="footer-col">
             <h4>Services</h4>
             <ul>
-              <li><Link to="/services#graphic-design">Graphic Design</Link></li>
-              <li><Link to="/services#motion-graphics">Motion Graphics</Link></li>
-              <li><Link to="/services#photography">Photography</Link></li>
-              <li><Link to="/services#videography">Videography</Link></li>
+              {services.map(({ id, title }) => (
+                <li key={id}><Link to={`/services#${id}`}>{title}</Link></li>
+              ))}
             </ul>
           </div>
           <div className="footer-col">
@@ -36,20 +43,17 @@ export default function Footer() {
               <li><a href={contact.phoneHref}>{contact.phone}</a></li>
               <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
               <li>{contact.location}</li>
-              <li><Link to="/contact">Get in Touch →</Link></li>
             </ul>
           </div>
         </div>
+
         <div className="footer-bottom">
-          <span>&copy; 2026 Jay Studios. All rights reserved.</span>
-          <span>Designed with creativity &amp; strategy.</span>
+          <span>&copy; {new Date().getFullYear()} Jay Studios. All rights reserved.</span>
+          <span>
+            Built by{' '}
+            <a href="https://chsgtech.com" target="_blank" rel="noopener noreferrer">CHSG Technologies</a>
+          </span>
         </div>
-        <p className="footer-credit">
-          Built by{' '}
-          <a href="https://chsgtech.com" target="_blank" rel="noopener noreferrer">
-            CHSG Technologies
-          </a>
-        </p>
       </div>
     </footer>
   );

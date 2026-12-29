@@ -41,7 +41,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `node scripts/check-media.mjs` passes. Renaming one file makes it fail with the path named.
   - Files: `src/data/projects.js`, `scripts/check-media.mjs`, `package.json` (add a `prebuild` script)
 
-- [ ] **T5: Design foundation** *(needs your font pick)*
+- [x] **T5: Design foundation** *(needs your font pick)*
   - Acceptance:
     - 2–3 display font options shown for you to choose from.
     - The chosen font loaded.
