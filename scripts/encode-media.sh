@@ -152,4 +152,57 @@ if ! skip "$OUT/site/showreel.mp4"; then
   say "$OUT/site/showreel.mp4"; say "$OUT/site/showreel-480.mp4"
 fi
 
+
+# Photography (from the Pixieset galleries; sources in assets/portfolio/photography/)
+echo "mrs-aderonke"
+img "photography/mrsaderonke/04.jpg" mrs-aderonke 01
+img "photography/mrsaderonke/05.jpg" mrs-aderonke 02
+img "photography/mrsaderonke/01.jpg" mrs-aderonke 03
+img "photography/mrsaderonke/10.jpg" mrs-aderonke 04
+img "photography/mrsaderonke/06.jpg" mrs-aderonke 05
+img "photography/mrsaderonke/11.jpg" mrs-aderonke 06
+img "photography/mrsaderonke/13.jpg" mrs-aderonke 07
+img "photography/mrsaderonke/09.jpg" mrs-aderonke 08
+img "photography/mrsaderonke/16.jpg" mrs-aderonke 09
+echo "studio-portraits"
+img "photography/saishoot/04.jpg" studio-portraits 01
+img "photography/saishoot/02.jpg" studio-portraits 02
+img "photography/saishoot/01.jpg" studio-portraits 03
+img "photography/saishoot/06.jpg" studio-portraits 04
+img "photography/saishoot/05.jpg" studio-portraits 05
+img "photography/saishoot/08.jpg" studio-portraits 06
+img "photography/saishoot/03.jpg" studio-portraits 07
+img "photography/ayinlashoot/03.jpg" studio-portraits 08
+img "photography/ayinlashoot/01.jpg" studio-portraits 09
+echo "outdoor-portraits"
+img "photography/feranmisshoot/02.jpg" outdoor-portraits 01
+img "photography/phynashoot/06.jpg" outdoor-portraits 02
+img "photography/ninoshoot/01.jpg" outdoor-portraits 03
+img "photography/dripxhange/01.jpg" outdoor-portraits 04
+img "photography/feranmisshoot/04.jpg" outdoor-portraits 05
+img "photography/phynashoot/12.jpg" outdoor-portraits 06
+img "photography/ninoshoot/05.jpg" outdoor-portraits 07
+img "photography/dripxhange/04.jpg" outdoor-portraits 08
+img "photography/feranmisshoot/03.jpg" outdoor-portraits 09
+img "photography/phynashoot/03.jpg" outdoor-portraits 10
+img "photography/ninoshoot/10.jpg" outdoor-portraits 11
+img "photography/feranmisshoot/07.jpg" outdoor-portraits 12
+echo "state-youth-assembly"
+img "photography/stateyouthassembly/04.jpg" state-youth-assembly 01
+img "photography/stateyouthassembly/08.jpg" state-youth-assembly 02
+img "photography/stateyouthassembly/05.jpg" state-youth-assembly 03
+img "photography/stateyouthassembly/12.jpg" state-youth-assembly 04
+img "photography/stateyouthassembly/16.jpg" state-youth-assembly 05
+img "photography/stateyouthassembly/10.jpg" state-youth-assembly 06
+img "photography/stateyouthassembly/15.jpg" state-youth-assembly 07
+img "photography/stateyouthassembly/06.jpg" state-youth-assembly 08
+echo "chemistry-it-defense"
+img "photography/chemistrydefense/07.jpg" chemistry-it-defense 01
+img "photography/chemistrydefense/05.jpg" chemistry-it-defense 02
+img "photography/chemistrydefense/08.jpg" chemistry-it-defense 03
+img "photography/chemistrydefense/03.jpg" chemistry-it-defense 04
+img "photography/chemistrydefense/13.jpg" chemistry-it-defense 05
+img "photography/chemistrydefense/14.jpg" chemistry-it-defense 06
+img "photography/chemistrydefense/16.jpg" chemistry-it-defense 07
+
 echo "done: $(du -sh "$OUT" | cut -f1) in $OUT"

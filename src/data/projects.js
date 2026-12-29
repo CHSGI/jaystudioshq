@@ -6,6 +6,8 @@
 
 const L = [1280, 720]; // landscape video / frame
 const P = [720, 1280]; // portrait (9:16) video / frame
+const PH = [1280, 1600]; // portrait (4:5) photo
+const LH = [1600, 1067]; // landscape (3:2) photo
 
 const image = (slug, name, [w, h], alt) => ({
   type: 'image',
@@ -92,23 +94,26 @@ export const projects = [
     ],
   },
   {
-    slug: 'chsg-motion',
-    title: 'CHSG Product Spots',
-    category: 'motion-graphics',
-    label: 'Product Motion',
-    client: 'CHSG Technologies',
-    year: null, // TODO confirm
-    summary: 'Short product spots for CHSG Technologies, cut for both landscape and vertical feeds.', // TODO confirm
+    slug: 'mrs-aderonke',
+    title: 'Mrs Aderonke',
+    category: 'photography',
+    label: 'Birthday Portraits',
+    client: 'Mrs Aderonke',
+    year: 2026,
+    summary: 'A styled birthday shoot across three looks: a red power suit, a yellow gown and traditional aso-oke with a gold gele.', // TODO confirm
     featured: true,
-    cover: cover('chsg-motion', L),
-    preview: preview('chsg-motion'),
+    cover: cover('mrs-aderonke', [533, 800], '01-800.webp'),
+    preview: null,
     media: [
-      video('chsg-motion', 'school-clerk', L, 'School Clerk'),
-      video('chsg-motion', 'school-clerk-search', L, 'School Clerk search ad'),
-      video('chsg-motion', 'luxury-plus', P, 'Luxury Plus'),
-      video('chsg-motion', 'luxury-plus-search', P, 'Luxury Plus search ad'),
-      video('chsg-motion', 'power', P, 'Power'),
-      video('chsg-motion', 'power-search', P, 'Power search ad'),
+      image('mrs-aderonke', '01', [1067, 1600], 'Mrs Aderonke in aso-oke and a gold gele, holding a beaded fan'),
+      image('mrs-aderonke', '02', PH, 'Mrs Aderonke in a yellow gown among palm leaves'),
+      image('mrs-aderonke', '03', PH, 'Mrs Aderonke in a red suit seated on a leather sofa'),
+      image('mrs-aderonke', '04', PH, 'Close-up of Mrs Aderonke in a yellow gown and head wrap, smiling'),
+      image('mrs-aderonke', '05', PH, 'Mrs Aderonke in a yellow gown looking back over her shoulder'),
+      image('mrs-aderonke', '06', PH, 'Mrs Aderonke posing playfully in a yellow gown against bamboo'),
+      image('mrs-aderonke', '07', PH, 'Mrs Aderonke reading a birthday newspaper on a leather sofa'),
+      image('mrs-aderonke', '08', PH, 'Mrs Aderonke in a gold gele outdoors'),
+      image('mrs-aderonke', '09', PH, 'Mrs Aderonke in red holding a birthday newspaper on a staircase'),
     ],
   },
   {
@@ -130,6 +135,48 @@ export const projects = [
     ],
   },
   {
+    slug: 'chsg-motion',
+    title: 'CHSG Product Spots',
+    category: 'motion-graphics',
+    label: 'Product Motion',
+    client: 'CHSG Technologies',
+    year: null, // TODO confirm
+    summary: 'Short product spots for CHSG Technologies, cut for both landscape and vertical feeds.', // TODO confirm
+    featured: false,
+    cover: cover('chsg-motion', L),
+    preview: preview('chsg-motion'),
+    media: [
+      video('chsg-motion', 'school-clerk', L, 'School Clerk'),
+      video('chsg-motion', 'school-clerk-search', L, 'School Clerk search ad'),
+      video('chsg-motion', 'luxury-plus', P, 'Luxury Plus'),
+      video('chsg-motion', 'luxury-plus-search', P, 'Luxury Plus search ad'),
+      video('chsg-motion', 'power', P, 'Power'),
+      video('chsg-motion', 'power-search', P, 'Power search ad'),
+    ],
+  },
+  {
+    slug: 'state-youth-assembly',
+    title: 'State Youth Assembly',
+    category: 'photography',
+    label: 'Event Photography',
+    client: 'JPI, State Youth Assembly (Rivers State Chapter)', // TODO confirm
+    year: null, // TODO confirm
+    summary: 'Event coverage for the State Youth Assembly: speakers, stage moments and the audience, delivered with branded frames for social.', // TODO confirm
+    featured: false,
+    cover: cover('state-youth-assembly', [800, 533], '01-800.webp'),
+    preview: null,
+    media: [
+      image('state-youth-assembly', '01', LH, 'Speaker on a stage lit in blue in front of a large audience'),
+      image('state-youth-assembly', '03', LH, 'Speaker in front of a screen reading The Business Life of God'),
+      image('state-youth-assembly', '04', LH, 'Speaker walking past a Now Speaking screen'),
+      image('state-youth-assembly', '06', LH, 'Smiling speaker in profile in a pinstripe suit'),
+      image('state-youth-assembly', '07', LH, 'Black-and-white wide shot of the State Youth Assembly stage'),
+      image('state-youth-assembly', '08', LH, 'Speaker walking the aisle among seated attendees'),
+      image('state-youth-assembly', '02', PH, 'Speaker with a microphone addressing the audience'),
+      image('state-youth-assembly', '05', PH, 'Speaker gesturing on stage, lit from behind'),
+    ],
+  },
+  {
     slug: 'lfc-futa',
     title: 'LFC FUTA',
     category: 'motion-graphics',
@@ -144,6 +191,70 @@ export const projects = [
       video('lfc-futa', 'screen-1', L, 'Breaking Invisible Barriers end card'),
       video('lfc-futa', 'screen-2', L, 'Financial Fortune Banquet end card'),
       video('lfc-futa', 'follow-us', P, 'Vertical end card'),
+    ],
+  },
+  {
+    slug: 'studio-portraits',
+    title: 'Studio Portraits',
+    category: 'photography',
+    label: 'Studio Portraits',
+    client: null,
+    year: 2026,
+    summary: 'Studio sessions on bold colour backdrops, styled for graduation, personal branding and editorial use.', // TODO confirm
+    featured: false,
+    cover: cover('studio-portraits', [640, 800], '01-800.webp'),
+    preview: null,
+    media: [
+      image('studio-portraits', '01', PH, 'Man in a pinstripe three-piece suit seated on a chair against an orange backdrop'),
+      image('studio-portraits', '02', PH, 'Man in a pinstripe suit standing against an orange backdrop'),
+      image('studio-portraits', '03', PH, 'Man in sunglasses reading a magazine in a red armchair'),
+      image('studio-portraits', '04', PH, 'Man in a pinstripe waistcoat holding a certificate tube between framed certificates'),
+      image('studio-portraits', '05', PH, 'Man in a pinstripe suit holding his jacket over his shoulder'),
+      image('studio-portraits', '06', PH, 'Man in a pinstripe suit perched on a wooden stool'),
+      image('studio-portraits', '07', PH, 'Side profile of a man in a pinstripe suit'),
+      image('studio-portraits', '08', PH, 'Man in a velvet tuxedo jacket with arms folded against a grey backdrop'),
+      image('studio-portraits', '09', PH, 'Man in a tuxedo jacket and sunglasses against a grey backdrop'),
+    ],
+  },
+  {
+    slug: 'transformation-5',
+    title: 'Transformation 5.0',
+    category: 'motion-graphics',
+    label: 'Title Animation',
+    client: null, // TODO confirm
+    year: null, // TODO confirm
+    summary: 'A glitch-style title animation for the Transformation 5.0 event.', // TODO confirm
+    featured: false,
+    cover: cover('transformation-5', [960, 540]),
+    preview: preview('transformation-5'),
+    media: [
+      video('transformation-5', 'teaser', [960, 540], 'Title animation'),
+    ],
+  },
+  {
+    slug: 'outdoor-portraits',
+    title: 'Outdoor Portraits',
+    category: 'photography',
+    label: 'Portrait Sessions',
+    client: null,
+    year: 2026,
+    summary: 'Natural-light portrait sessions: golden-hour styling, editorial close-ups and black-and-white edits.', // TODO confirm
+    featured: false,
+    cover: cover('outdoor-portraits', [640, 800], '01-800.webp'),
+    preview: null,
+    media: [
+      image('outdoor-portraits', '01', PH, 'Woman in sunglasses and a star-print scarf lying on a lace blanket'),
+      image('outdoor-portraits', '02', PH, 'Woman in a blue suit adjusting her glasses in front of trees'),
+      image('outdoor-portraits', '03', PH, 'Young man in a patterned shirt and glasses under trees'),
+      image('outdoor-portraits', '04', PH, 'Man in a navy suit framing his face with his hands'),
+      image('outdoor-portraits', '05', PH, 'Woman in a star-print scarf seated on grass at golden hour'),
+      image('outdoor-portraits', '06', [1061, 1600], 'Woman in a blue suit on a tree-lined path, hand on chin'),
+      image('outdoor-portraits', '07', PH, 'Close-up of a young man in rimless glasses'),
+      image('outdoor-portraits', '08', PH, 'Black-and-white portrait of a man in a suit covering one eye'),
+      image('outdoor-portraits', '09', PH, 'Black-and-white portrait of a woman in a knit cap and sunglasses'),
+      image('outdoor-portraits', '10', PH, 'Woman in a blue suit leaning against a concrete wall'),
+      image('outdoor-portraits', '11', PH, 'Black-and-white portrait of a young man leaning on a tree'),
+      image('outdoor-portraits', '12', PH, 'Woman in sunglasses tilting her head back in golden light'),
     ],
   },
   {
@@ -163,18 +274,24 @@ export const projects = [
     ],
   },
   {
-    slug: 'transformation-5',
-    title: 'Transformation 5.0',
-    category: 'motion-graphics',
-    label: 'Title Animation',
+    slug: 'chemistry-it-defense',
+    title: 'Chemistry IT Defense',
+    category: 'photography',
+    label: 'Event Photography',
     client: null, // TODO confirm
-    year: null, // TODO confirm
-    summary: 'A glitch-style title animation for the Transformation 5.0 event.', // TODO confirm
+    year: 2026,
+    summary: 'Documentary coverage of a chemistry department industrial training defense: presentations, candid moments and portraits.', // TODO confirm
     featured: false,
-    cover: cover('transformation-5', [960, 540]),
-    preview: preview('transformation-5'),
+    cover: cover('chemistry-it-defense', [800, 530], '01-800.webp'),
+    preview: null,
     media: [
-      video('transformation-5', 'teaser', [960, 540], 'Title animation'),
+      image('chemistry-it-defense', '01', [1600, 1060], 'Student in agbada presenting at a whiteboard'),
+      image('chemistry-it-defense', '02', PH, 'Student in a burgundy agbada and cap presenting with a microphone'),
+      image('chemistry-it-defense', '03', PH, 'Student in agbada gesturing during his presentation'),
+      image('chemistry-it-defense', '04', PH, 'Student in a suit pointing a clicker during a presentation'),
+      image('chemistry-it-defense', '05', PH, 'Student in a white blouse presenting with a microphone'),
+      image('chemistry-it-defense', '06', PH, 'Two students walking across campus after the defense'),
+      image('chemistry-it-defense', '07', PH, 'Portrait of a man in a checked sweater vest beside a car'),
     ],
   },
 ];
