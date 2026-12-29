@@ -1,8 +1,8 @@
 export const whyChoose = [
-  { icon: '✦', title: 'Creative Excellence', description: 'Every project is approached with originality, professionalism, and attention to detail.' },
-  { icon: '📈', title: 'Results-Driven Approach', description: 'We create media solutions designed to help brands grow, engage, and succeed.' },
-  { icon: '🤝', title: 'Reliable Partnership', description: 'We work closely with our clients, ensuring transparency, quality, and timely delivery.' },
-  { icon: '🏠', title: 'All-in-One Solution', description: 'From branding and content creation to production and digital marketing, we provide everything your brand needs under one roof.' },
+  { title: 'Creative Excellence', description: 'Every project is approached with originality, professionalism, and attention to detail.' },
+  { title: 'Results-Driven Approach', description: 'We create media solutions designed to help brands grow, engage, and succeed.' },
+  { title: 'Reliable Partnership', description: 'We work closely with our clients, ensuring transparency, quality, and timely delivery.' },
+  { title: 'All-in-One Solution', description: 'From branding and content creation to production and digital marketing, we provide everything your brand needs under one roof.' },
 ];
 
 export const processSteps = [

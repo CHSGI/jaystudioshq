@@ -109,7 +109,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: a test submission arrives in info@ within 1 minute, and a mail-tester.com score is ≥ 9/10. With the network offline, the error state appears.
   - Files: `src/pages/Contact.jsx`, `src/data/site.js` (access key), `src/styles.css`
 
-- [ ] **T13: Pre-release QA**
+- [ ] **T13: Pre-release QA** — automated checks done 29 Dec; still needs a real Android phone + Safari pass (a person), and criterion 3 for transformation-5 (needs the higher-res export)
   - Acceptance:
     - Every success criterion in SPEC.md is checked, except the live-only checks: criterion 2 (live URLs return 200) and criterion 5 (live form delivery).
     - Accessibility ≥ 95 on Home, Portfolio and one Project page.

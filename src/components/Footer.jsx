@@ -21,7 +21,7 @@ export default function Footer() {
             <SocialIcons />
           </div>
           <nav className="footer-col" aria-label="Footer">
-            <h4>Explore</h4>
+            <h2>Explore</h2>
             <ul>
               <li><Link to="/portfolio">Portfolio</Link></li>
               <li><Link to="/services">Services</Link></li>
@@ -30,7 +30,7 @@ export default function Footer() {
             </ul>
           </nav>
           <div className="footer-col">
-            <h4>Services</h4>
+            <h2>Services</h2>
             <ul>
               {services.map(({ id, title }) => (
                 <li key={id}><Link to={`/services#${id}`}>{title}</Link></li>
@@ -38,7 +38,7 @@ export default function Footer() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4>Contact</h4>
+            <h2>Contact</h2>
             <ul>
               <li><a href={contact.phoneHref}>{contact.phone}</a></li>
               <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>

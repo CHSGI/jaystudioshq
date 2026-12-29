@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import PageHero from '../components/PageHero';
-import CTA from '../components/CTA';
 import Reveal from '../components/Reveal';
 import SocialIcons from '../components/SocialIcons';
 import { budgetOptions } from '../data/content';
-import { contact, services, socials } from '../data/site';
+import { contact, services } from '../data/site';
 
 const serviceOptions = [
   ...services.map(({ id, title }) => ({ value: id, label: title })),
@@ -40,42 +39,30 @@ export default function Contact() {
               <p>Tell us about your project, and our team will get back to you as soon as possible.</p>
 
               <div className="contact-detail">
-                <div className="contact-detail-icon">📞</div>
                 <div>
-                  <h4>Phone</h4>
+                  <h3>Phone</h3>
                   <a href={contact.phoneHref}>{contact.phone}</a>
                 </div>
               </div>
 
               <div className="contact-detail">
-                <div className="contact-detail-icon">📍</div>
                 <div>
-                  <h4>Location</h4>
+                  <h3>Location</h3>
                   <p>{contact.location}</p>
                 </div>
               </div>
 
               <div className="contact-detail">
-                <div className="contact-detail-icon">✉</div>
                 <div>
-                  <h4>Email</h4>
+                  <h3>Email</h3>
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </div>
               </div>
 
               <div className="contact-detail">
-                <div className="contact-detail-icon">📱</div>
                 <div>
-                  <h4>Follow @jaystudioshq</h4>
+                  <h3>Follow @jaystudioshq</h3>
                   <SocialIcons />
-                </div>
-              </div>
-
-              <div className="contact-detail">
-                <div className="contact-detail-icon">✓</div>
-                <div>
-                  <h4>Why Contact Jay Studios?</h4>
-                  <p>Professional creative solutions, fast response time, tailored project approach, dedicated client support, and high-quality deliverables.</p>
                 </div>
               </div>
             </Reveal>
@@ -157,12 +144,6 @@ export default function Contact() {
         </div>
       </section>
 
-      <CTA
-        primaryLabel="Call Us Now"
-        secondaryLabel="Follow on Instagram"
-        primaryTo={contact.phoneHref}
-        secondaryTo={socials[0].href}
-      />
     </>
   );
 }

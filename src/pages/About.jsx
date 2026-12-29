@@ -1,6 +1,5 @@
 import PageHero from '../components/PageHero';
 import SectionHeader from '../components/SectionHeader';
-import CTA from '../components/CTA';
 import Reveal from '../components/Reveal';
 import { aboutChecklist, whyChoose, processSteps } from '../data/content';
 
@@ -65,7 +64,6 @@ export default function About() {
           <div className="why-grid">
             {whyChoose.map((item, i) => (
               <Reveal key={item.title} className="why-card" animation="fade-up" delay={i + 1}>
-                <div className="why-icon">{item.icon}</div>
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
@@ -95,7 +93,6 @@ export default function About() {
         </div>
       </section>
 
-      <CTA />
     </>
   );
 }

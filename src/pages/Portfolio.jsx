@@ -38,6 +38,7 @@ export default function Portfolio() {
             ))}
           </div>
 
+          <h2 className="sr-only">Projects</h2>
           <div className="portfolio-grid">
             {shown.map((project, i) => (
               <ProjectCard key={project.slug} project={project} eager={i < 3} />
