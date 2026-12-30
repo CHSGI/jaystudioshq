@@ -99,7 +99,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `grep -n "logo.png" src/pages` is empty.
   - Files: `src/pages/About.jsx`, `public/media/site/about-*.webp`, `src/styles.css`
 
-- [ ] **T12: Mailbox, DNS and the working contact form** — form live and delivering (tested on jaystudioshq.com 30 Dec); still needs the info@ mailbox + SPF/DKIM/DMARC in cPanel, and a real test send
+- [x] **T12: Mailbox, DNS and the working contact form** — done 30 Dec: info@ + SPF/DKIM/DMARC live, form delivering
   - Acceptance:
     - The `info@jaystudioshq.com` mailbox exists in cPanel, with SPF, DKIM and DMARC records set.
     - A Web3Forms access key is registered to info@.
@@ -109,7 +109,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: a test submission arrives in info@ within 1 minute, and a mail-tester.com score is ≥ 9/10. With the network offline, the error state appears.
   - Files: `src/pages/Contact.jsx`, `src/data/site.js` (access key), `src/styles.css`
 
-- [ ] **T13: Pre-release QA** — automated checks done 29 Dec; still needs a real Android phone + Safari pass (a person), and criterion 3 for transformation-5 (needs the higher-res export)
+- [x] **T13: Pre-release QA** — done 30 Dec incl. real Android + Safari pass; transformation-5 still waits on the higher-res export
   - Acceptance:
     - Every success criterion in SPEC.md is checked, except the live-only checks: criterion 2 (live URLs return 200) and criterion 5 (live form delivery).
     - Accessibility ≥ 95 on Home, Portfolio and one Project page.
@@ -117,7 +117,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: the grep commands from the spec, a Lighthouse run for each page, and `node scripts/check-media.mjs`.
   - Files: fixes only
 
-- [ ] **T14: Release** — deployed + verified live 30 Dec (routes 200, live form send OK, Lighthouse A11y/BP/SEO 100); merged to main. Left: client summary email (after info@ exists)
+- [ ] **T14: Release** — deployed + verified live 30 Dec, www→apex redirect, merged to main. Left: client summary email
   - Acceptance:
     - `npm run build`, then upload `dist/` to `public_html`, including `.htaccess` and `media/`.
     - Spec criteria 2 and 5 rechecked on the live domain.

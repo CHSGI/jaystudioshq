@@ -5,7 +5,7 @@ import { mediaUrl } from '../lib/media';
 
 const founder = {
   name: 'Joyful Olawuyi',
-  role: 'Founder & creative director', // TODO confirm
+  role: 'Founder & creative director',
 };
 
 // Stills from real projects; each links to its project page.
