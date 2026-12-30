@@ -6,8 +6,7 @@ export const contact = {
   email: 'info@jaystudioshq.com',
   location: 'Akure, Ondo State, Nigeria',
   // Web3Forms public access key (safe to commit). Register it to info@ at web3forms.com.
-  // TODO: paste key; while empty the form shows the email fallback instead of sending.
-  web3formsKey: '',
+  web3formsKey: '27286581-6341-4c0b-a2e6-f76fde2dce57',
 };
 
 export const socials = [
