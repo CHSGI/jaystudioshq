@@ -6,6 +6,10 @@ Options -MultiViews
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # One canonical host: www -> apex (keeps path and query)
+  RewriteCond %{HTTP_HOST} ^www\.jaystudioshq\.com$ [NC]
+  RewriteRule ^ https://jaystudioshq.com%{REQUEST_URI} [R=301,L]
   RewriteCond %{REQUEST_URI} !^/(assets|media)/
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
