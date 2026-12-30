@@ -99,7 +99,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `grep -n "logo.png" src/pages` is empty.
   - Files: `src/pages/About.jsx`, `public/media/site/about-*.webp`, `src/styles.css`
 
-- [ ] **T12: Mailbox, DNS and the working contact form** — form live 30 Dec (key added, real test send accepted by Web3Forms); still needs the info@ mailbox + SPF/DKIM/DMARC in cPanel, and a real test send
+- [ ] **T12: Mailbox, DNS and the working contact form** — form live and delivering (tested on jaystudioshq.com 30 Dec); still needs the info@ mailbox + SPF/DKIM/DMARC in cPanel, and a real test send
   - Acceptance:
     - The `info@jaystudioshq.com` mailbox exists in cPanel, with SPF, DKIM and DMARC records set.
     - A Web3Forms access key is registered to info@.
@@ -117,7 +117,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: the grep commands from the spec, a Lighthouse run for each page, and `node scripts/check-media.mjs`.
   - Files: fixes only
 
-- [ ] **T14: Release**
+- [ ] **T14: Release** — deployed + verified live 30 Dec (routes 200, live form send OK, Lighthouse A11y/BP/SEO 100); merged to main. Left: client summary email (after info@ exists)
   - Acceptance:
     - `npm run build`, then upload `dist/` to `public_html`, including `.htaccess` and `media/`.
     - Spec criteria 2 and 5 rechecked on the live domain.
