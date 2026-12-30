@@ -4,7 +4,7 @@ import { processSteps } from '../data/content';
 import { mediaUrl } from '../lib/media';
 
 const founder = {
-  name: null, // TODO confirm with client
+  name: 'Joyful Olawuyi',
   role: 'Founder & creative director', // TODO confirm
 };
 
