@@ -99,7 +99,7 @@ The plan is in [plan.md](plan.md), and the spec in [SPEC.md](../SPEC.md). Work o
   - Verify: `grep -n "logo.png" src/pages` is empty.
   - Files: `src/pages/About.jsx`, `public/media/site/about-*.webp`, `src/styles.css`
 
-- [ ] **T12: Mailbox, DNS and the working contact form**
+- [ ] **T12: Mailbox, DNS and the working contact form** — form code done 30 Dec (tested with mocked API); still needs the Web3Forms key in `site.js`, the info@ mailbox + SPF/DKIM/DMARC in cPanel, and a real test send
   - Acceptance:
     - The `info@jaystudioshq.com` mailbox exists in cPanel, with SPF, DKIM and DMARC records set.
     - A Web3Forms access key is registered to info@.

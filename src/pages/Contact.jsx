@@ -12,15 +12,45 @@ const serviceOptions = [
 ];
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [fallbackHref, setFallbackHref] = useState(`mailto:${contact.email}`);
   const requested = useSearchParams()[0].get('service');
   const presetService = serviceOptions.some((o) => o.value === requested) ? requested : '';
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    e.target.reset();
-    setTimeout(() => setSubmitted(false), 3000);
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    if (data.botcheck) return; // honeypot filled: silently drop
+
+    const body = Object.entries(data)
+      .filter(([k, v]) => v && k !== 'botcheck')
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('\n');
+    setFallbackHref(
+      `mailto:${contact.email}?subject=${encodeURIComponent(`Project enquiry from ${data.fullname}`)}&body=${encodeURIComponent(body)}`,
+    );
+
+    setStatus('sending');
+    try {
+      if (!contact.web3formsKey) throw new Error('No form key');
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          access_key: contact.web3formsKey,
+          subject: `New project enquiry: ${data.fullname}`,
+          from_name: 'jaystudioshq.com',
+        }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      setStatus('sent');
+      form.reset();
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -130,14 +160,22 @@ export default function Contact() {
                   <input type="date" id="start-date" name="start-date" />
                 </div>
 
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  style={{ width: '100%', ...(submitted ? { background: '#22c55e' } : {}) }}
-                  disabled={submitted}
-                >
-                  {submitted ? 'Message Sent! ✓' : 'Send Message'}
+                {/* Honeypot: hidden from people, bots tick it */}
+                <input type="checkbox" name="botcheck" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+                <button type="submit" className="btn btn-primary form-submit" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending…' : 'Send Message'}
                 </button>
+
+                <p className={`form-status is-${status}`} role="status">
+                  {status === 'sent' && 'Thanks, your message is on its way.'}
+                  {status === 'error' && (
+                    <>
+                      That didn't send. Please <a href={fallbackHref}>email us your message</a> instead, or call{' '}
+                      <a href={contact.phoneHref}>{contact.phone}</a>.
+                    </>
+                  )}
+                </p>
               </form>
             </Reveal>
           </div>
